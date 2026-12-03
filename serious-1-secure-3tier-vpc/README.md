@@ -1,6 +1,6 @@
 # Serious 1 — Secure 3-Tier VPC
 
-## What we are building, and why
+## What was built, and why
 
 A secure three-tier network in AWS, built in the AWS Management
 Console first, then rebuilt later in Terraform as Serious 3.
