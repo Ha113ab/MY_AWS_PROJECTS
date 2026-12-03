@@ -1,7 +1,9 @@
 # Project 2 — Image Labels Generator with Amazon Rekognition
 
-Owner: Haileab T. Bekele (GitHub: Ha113ab)
+**Built and documented by Haileab T. Bekele** (GitHub: Ha113ab) — this project is my own work.
 Built: 2026-11-02, AWS CloudShell, region us-east-1
+
+WHAT WAS DONE: I built and tested this project myself — first the Rekognition console demo, then my own boto3 script in CloudShell — and recorded the real outputs below.
 Status: Built and tested. README and demo script are in this file.
 Not yet done: GitHub push, cleanup check, and any resume line.
 Nothing in this project is claimed as a web app, a production deployment,
@@ -101,7 +103,7 @@ Full output: `sample-output-test.jpg.txt`
   version.
 - To clean up after the demo, delete the test image and the script
   from CloudShell if you do not want them kept there.
-- Do NOT delete the $5 budget alert. It is the guardrail for the
+- The $5 budget alert stays up. It is the guardrail for the
   later projects in this track.
 - After the demo, check Billing to confirm what the Rekognition
   calls actually cost before moving on.
