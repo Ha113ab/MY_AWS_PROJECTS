@@ -23,13 +23,6 @@ Summer 100.0%, Nature 99.6%, Outdoors 99.6%, Sea 99.6%,
 Water 99.6%, Sky 98.8%, Horizon 98.8%, Beach 98.7%,
 Scenery 89.0%, Airplane 84.3%
 
-This version is a command-line script, not a website, and it does
-not use S3, Lambda, or API Gateway.
 
-## Other projects
 
-Project 1 (PartyRock daily task scheduler) is paused, not cancelled:
-the current PartyRock UI has no free-form app builder, only a
-challenge library and a Flow builder. Other AWS AI and course
-projects will be added here as they are built, documented, and
-explainable — nothing is added to a resume until it meets that gate.
+
