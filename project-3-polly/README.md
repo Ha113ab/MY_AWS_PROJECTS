@@ -1,5 +1,11 @@
 # Project 3 — Text Narrator with Amazon Polly
 
+**Built and documented by Haileab T. Bekele** (GitHub: Ha113ab) — this project is my own work.
+Built: 2026-11-02, AWS CloudShell, region us-east-1
+Status: Built and tested. README and demo script are in this file.
+
+WHAT WAS DONE: I built and tested this project myself — first the Polly console test, then my own Python script in CloudShell calling synthesize_speech — and recorded the real outputs below.
+
 ## What it does
 
 A command-line text narrator. You give it text, or a text file, and it
@@ -99,7 +105,7 @@ expected for two separate Polly syntheses of the same short text.
   version.
 - Delete `narrate.py` and any test MP3s from CloudShell only if you
   want to; keeping them does not by itself keep charging.
-- Do NOT delete the $5 `AI-projects-monthly-5` budget alert. It is
+- The $5 `AI-projects-monthly-5` budget alert stays up. It is
   the guardrail for later projects in this track.
 - Check Billing for actual Polly cost after the tests.
 
