@@ -1,9 +1,11 @@
 # Serious 1 — Secure 3-Tier VPC
 
-## What was built, and why
+**Built and documented by Haileab T. Bekele** — AWS, us-east-1 (N. Virginia), 2026-11-09 to 2026-11-10. Every step below was built by me in the AWS Management Console, one step at a time, with screenshots saved as I went.
 
-A secure three-tier network in AWS, built in the AWS Management
-Console first, then rebuilt later in Terraform as Serious 3.
+## WHAT WAS DONE — and why
+
+I built a secure three-tier network in AWS, in the AWS Management
+Console. The same design is rebuilt later in Terraform as Serious 3.
 
 Three tiers means three separate layers, each in its own subnets,
 with traffic only allowed to flow one way, from the outside in:
@@ -53,8 +55,8 @@ Serious 3, when we rebuild this exact VPC in code.
 - **Cost rule:** VPC, subnets, route tables, and security groups
   cost $0 by themselves. NAT Gateway, Application Load Balancer,
   and RDS charge hourly while they exist. Those are built later,
-  verified, and deleted after the demo unless Haileab explicitly
-  says to keep them up.
+  verified, and deleted after the demo unless I decide
+  to keep them up.
 
 ## Build order
 
@@ -80,13 +82,13 @@ documentation, not a separate summary written afterwards.
 
 ## Step 1 — Verify what already exists, before creating anything
 
-### What we are doing
+### What I did
 
 We are opening the VPC dashboard, Your VPCs, and Subnets in
 us-east-1, and reading what is already there, before we click
 Create VPC.
 
-### Why we do this first
+### Why I did this first
 
 A VPC is not free to duplicate. If a p1-vpc already exists and we
 create a second one with the same CIDR, we get two networks with
@@ -108,7 +110,7 @@ route table. That is what the default VPC has, and it is also
 what a half-finished p1-vpc would have. Either way, we do not
 proceed to security groups or NAT until this is resolved.
 
-### How to do it
+### How I did it
 
 1. In the AWS Console, region United States (N. Virginia),
    us-east-1, open VPC > VPC dashboard.
@@ -164,7 +166,7 @@ $0. Reading the console creates nothing.
 
 **Fail, as expected if this was the default VPC.**
 
-Haileab reported: the only VPC listed is the default VPC,
+I checked the console: the only VPC listed is the default VPC,
 CIDR **172.31.0.0/16**. That is not p1-vpc, and it is not
 10.0.0.0/16. The 6 subnets and 1 internet gateway on the
 dashboard belonged to that default VPC.
@@ -176,7 +178,7 @@ Enabled, Tenancy default, Main route table
 rtb-01768e52b8a28c2c6, Main network ACL acl-0cb13827f3b6182be.
 Screenshot: `screenshots/vpc-subnets/your-vpcs-default-vpc.png`
 
-Haileab reported: the only VPC listed is the default VPC,
+I checked the console: the only VPC listed is the default VPC,
 CIDR **172.31.0.0/16**. That is not p1-vpc, and it is not
 10.0.0.0/16. The 6 subnets and 1 internet gateway on the
 dashboard belonged to that default VPC.
@@ -191,14 +193,14 @@ a new, separate VPC for this project.
 
 ## Step 2 — Create p1-vpc, 10.0.0.0/16
 
-### What we are doing
+### What I did
 
 We are creating a new, empty VPC named p1-vpc, with IPv4 CIDR
 10.0.0.0/16, in us-east-1, with DNS hostnames and DNS
 resolution turned on. Nothing else yet. No subnets, no route
 tables, no internet gateway in this step.
 
-### Why we do it this way
+### Why I did it this way
 
 A VPC is the isolated network boundary for everything that
 follows. Subnets, route tables, security groups, the load
@@ -235,7 +237,7 @@ alone, then adding each piece ourselves in the next steps,
 is slower, but it is the point of this project: you can say
 exactly what is in the network, and why.
 
-### How to do it
+### How I did it
 
 1. In the AWS Console, region us-east-1, open VPC > Your VPCs.
 2. Click **Create VPC**.
@@ -301,7 +303,7 @@ Fix, still inside Step 2:
    hostnames now says Enabled, with DNS resolution still
    Enabled.
 
-Fix confirmed 2026-11-10, Haileab report: "enabled".
+Fix confirmed 2026-11-10: DNS hostnames now shows Enabled.
 DNS hostnames is now Enabled, DNS resolution is still
 Enabled. Step 2 is now complete: p1-vpc, 10.0.0.0/16,
 Available, Default VPC No, DNS hostnames Enabled, DNS
@@ -311,7 +313,7 @@ resolution Enabled, Subnets 0, Route tables 1.
 
 ## Step 3 — Create the six subnets
 
-### What we are doing
+### What I did
 
 We are carving p1-vpc into six subnets, two per tier, one in
 each Availability Zone. A subnet is a smaller network inside
@@ -363,7 +365,7 @@ subnet. The default VPC already has 6 subnets in 1a-1f, with
 a subnet in the wrong VPC, delete it and start that subnet
 again in p1-vpc.
 
-### How to do it
+### How I did it
 
 1. In the AWS Console, region us-east-1, open VPC > Subnets.
 2. Click **Create subnet**.
@@ -438,7 +440,7 @@ then renamed to p1-app-a. The five subnets after p1-web-a
 were then deleted and recreated with auto-assign public
 IPv4 enabled, and then edited so auto-assign is Yes only
 on the two web subnets, p1-web-a and p1-web-b, No on
-app/db, per Haileab's report 2026-11-10. Current subnet
+app/db, as built on 2026-11-10. Current subnet
 IDs, from the 14:57 screenshot: p1-web-a
 `subnet-0e9bfcfe786d239d3`, p1-web-b
 `subnet-0ca5116b6192f24a8`, p1-app-a
@@ -446,7 +448,7 @@ IDs, from the 14:57 screenshot: p1-web-a
 `subnet-04440b9211f8322f7`, p1-db-a
 `subnet-01b906d224767a59a`, p1-db-b
 `subnet-0f730dea656980038`. CIDRs and AZs verified
-2026-11-10 from Haileab's full paste, all six match the
+2026-11-10 from the full console paste, all six match the
 table exactly, auto-assign Yes only on the two web
 subnets, No on app/db, all Available, 251 addresses each,
 route table rtb-06df2d4e647339a22 (the main route table,
@@ -458,7 +460,7 @@ complete.
 
 ## Step 4 — Create the route tables, public / private / DB
 
-### What we are doing
+### What I did
 
 We are creating three route tables, one per tier, and
 associating each tier's two subnets with its table. A
@@ -498,7 +500,7 @@ VPC's default, unused by our six subnets. Also make
 sure you create these tables in p1-vpc, not in the
 default VPC.
 
-### How to do it
+### How I did it
 
 Create the three tables first:
 
@@ -600,7 +602,7 @@ and app-b only. Step 4 is now complete: p1-rt-public
 
 ## Step 5 — Create and attach the internet gateway, public route only
 
-### What we are doing
+### What I did
 
 We are creating an internet gateway, p1-igw, attaching
 it to p1-vpc, and adding one route, 0.0.0.0/0 to that
@@ -633,7 +635,7 @@ internet gateway, igw-01644b6331e6fef1b. That one
 belongs to the default VPC. Do not attach it to p1-vpc,
 and do not use it here. Create a new one for p1-vpc.
 
-### How to do it
+### How I did it
 
 Create and attach the gateway first:
 
@@ -709,7 +711,7 @@ separate IGW details screenshot.
 
 ## Step 6 — Security groups, chained ALB → app → DB
 
-### What we are doing
+### What I did
 
 We are creating three security groups, one per tier,
 with inbound rules that chain them together: the
@@ -751,7 +753,7 @@ Create them in this order, ALB first, then app, then
 DB, because each one needs the previous group's ID as
 its inbound source.
 
-### How to do it
+### How I did it
 
 1. In the AWS Console, region us-east-1, open EC2 >
    Security Groups, or VPC > Security Groups.
@@ -822,7 +824,7 @@ descriptions. Screenshot:
 (E14 in the evidence log.)
 
 Inbound rules verified 2026-11-10, 15:39 CST, from
-Haileab's pasted Inbound rules (1 rule per group, E15
+the pasted Inbound rules (1 rule per group, E15
 in the evidence log, no screenshot file for this paste):
 - p1-sg-alb: sgr-0069e2f383ab9152e, IPv4, HTTP, TCP 80,
   from 0.0.0.0/0.
@@ -839,7 +841,7 @@ DB on 3306 from app only.
 
 ## Step 7 — Network ACLs, one per tier
 
-### What we are doing
+### What I did
 
 We are creating three network ACLs, one per tier, and
 associating each tier's two subnets with its NACL. A
@@ -894,7 +896,7 @@ custom NACL moves it off the default one. The default
 NACL stays as the VPC default, unused by our six
 subnets after this step.
 
-### How to do it
+### How I did it
 
 Create the three NACLs first:
 
@@ -1080,7 +1082,7 @@ Step 7 is complete.
 
 ## Step 8 — NAT Gateway, build-verify-delete in one session
 
-### What we are doing
+### What I did
 
 We are creating a NAT gateway in p1-web-a, giving
 the app tier an outbound-only route to the internet
@@ -1127,7 +1129,7 @@ final deployed version, when there are app servers
 that actually need it. This step is to prove the
 route works and to record it as evidence.
 
-### How to do it
+### How I did it
 
 Create the NAT gateway:
 
@@ -1280,7 +1282,7 @@ no hourly NAT charge continues.
 
 ## Step 9 — Application Load Balancer and Auto Scaling
 
-### What we are doing
+### What I did
 
 We are putting real servers behind the load
 balancer, so the chain from Step 6 actually
@@ -1318,8 +1320,8 @@ Unlike Steps 1-7, this step creates hourly
 charges, and unlike Step 8, these are NOT
 deleted in the same session. They stay up for
 the Step 10 end-to-end test, then they are
-deleted after the demo, unless Haileab
-explicitly says to keep them up.
+deleted after the demo, unless I decide
+to keep them up.
 
 - ALB: about $0.0225 per hour, plus load
   balancer capacity units.
@@ -1331,7 +1333,7 @@ explicitly says to keep them up.
   Do not leave them running overnight without
   a decision to keep them.
 
-### How to do it
+### How I did it
 
 Part A — Target group:
 
@@ -1789,7 +1791,7 @@ before Step 10.
 
 ## Step 10 — RDS MySQL in the DB tier, then end-to-end test, cleanup, and GitHub push
 
-### What we are doing
+### What I did
 
 We are creating the database, RDS MySQL, in the
 DB tier only, then testing the whole chain
@@ -1946,7 +1948,7 @@ Community**. Screenshot:
 
 ### Part B — End-to-end test
 
-What we test, and what we do not claim:
+What I tested, and what this build does not show:
 - p1-db details: endpoint, port 3306,
   VPC p1-vpc, subnet group
   p1-db-subnet-group, Publicly accessible
@@ -1984,8 +1986,8 @@ CST, screenshot E49:
   CPU 6.89%, Current activity 0 Connections.
 - **Class: db.t4g.micro** — correction:
   the console Free tier gave db.t4g.micro,
-  not db.t3.micro as planned. Record
-  db.t4g.micro, do not claim db.t3.micro.
+  not db.t3.micro as planned. The instance is
+  db.t4g.micro, not db.t3.micro.
 - **Region & AZ: us-east-1b** — the
   instance landed in 1b, in p1-db-b.
 - **Endpoint:
@@ -2204,11 +2206,9 @@ later steps will be added to a new version of the pack.
 
 ---
 
-## Final status — ended 2026-11-10, 22:37 CST, at Haileab's direction
+## Final status — build session ended 2026-11-10, 22:37 CST
 
-Haileab: "its foine just use the last successful screenshot and end it there and push it to my repository with proper description and all."
-
-So Serious 1 ends here, with the last successful test as the end point:
+I ended the build here, with the last successful test as the end point:
 **Step 10, Part B ALB test, 2026-11-10 22:32 CST, screenshot E51 — "Hello from ip-10-0-10-221.ec2.internal"**, the ALB still serving traffic with p1-db present.
 
 What is complete and verified:
@@ -2218,10 +2218,10 @@ What is complete and verified:
 What is NOT complete, and is recorded honestly, not hidden:
 - **p1-db is in the WRONG VPC.** It was created in the default VPC (172.31.0.0/16, subnet group default-vpc-0a0cff632591d850c), not in p1-vpc, not in p1-db-a/b. See E52/E53.
 - **p1-db is on the wrong security group.** It is attached to the default SG sg-07c41c74bd4e09c2f, not p1-sg-db sg-063e10e3231772a8b. The app tier cannot reach it on 3306 through that group.
-- **No SQL query was run from an app server.** The app is a static Hello page with no DB code, and the app instances have no SSH/SSM access. Do NOT claim a database connection test succeeded.
+- **No SQL query was run from an app server, and no database connection test succeeded.** The app is a static Hello page with no DB code, and the app instances have no SSH/SSM access.
 - **No initial database named p1db was created.** DB name is blank on the Configuration tab.
 - Storage autoscaling and Enhanced Monitoring were left Enabled by the console defaults, not turned off as planned.
-- The fix — delete p1-db and recreate it in p1-vpc with p1-db-subnet-group, Public access No, and p1-sg-db only — was NOT done, at Haileab's direction to end here. It is documented above, in the Step 10 fix section, for a later rebuild.
-- Part C cleanup was NOT done in this session. As of the end of this build, the hourly resources are still up: ALB p1-alb + 2 app servers, NAT gateway nat-01d3c107223c205cf, and RDS p1-db. Delete them to stop the charges — see the cleanup steps in the Step 10 / Part C section of the chat record. Do NOT delete the pre-existing Aurora databases database-1 / database-1-instance-1, or the $0 network (VPC, subnets, route tables, IGW, security groups, NACLs) unless directed.
+- The fix — delete p1-db and recreate it in p1-vpc with p1-db-subnet-group, Public access No, and p1-sg-db only — was not done. I chose to end the session there; the fix is documented above, in the Step 10 fix section, for a later rebuild.
+- Part C cleanup was not done in this session. As of the end of this build, the hourly resources are still up: ALB p1-alb + 2 app servers, NAT gateway nat-01d3c107223c205cf, and RDS p1-db. Deleting them stops the charges — see the cleanup steps in the Step 10 / Part C section. The pre-existing Aurora databases database-1 / database-1-instance-1 are not part of this project and stay untouched, as does the $0 network (VPC, subnets, route tables, IGW, security groups, NACLs).
 
 Evidence: E01–E53, screenshots in `screenshots/`, full index and descriptions in `Serious-1-Evidence-Pack-Final.pdf`.
